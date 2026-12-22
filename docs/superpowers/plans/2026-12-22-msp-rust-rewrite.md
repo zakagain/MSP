@@ -1,6 +1,8 @@
 # MSP Native Rust Rewrite Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+>
+> **Progress log:** Read `docs/superpowers/plans/2026-12-22-msp-rust-rewrite-progress.md` before you start. After every step, append one entry to that log and tick the step checkbox here. Commit the log entry with the step.
 
 **Goal:** Replace the AutoHotkey script and static page with a native Tauri 2 Windows app whose Rust backend detects double-tap Space and whose React/TypeScript frontend provides the settings window and a prerendered marketing site.
 
@@ -26,6 +28,17 @@
 - Latency budgets on the reference Windows machine: hook decision work ≤ 0.1 ms p95; second key-down to `SendInput` return ≤ 5 ms p95. Core engine benchmark averages < 1 µs per event in release mode. Task 12 measures and records these.
 - Desktop CSP must allow Tauri IPC: `default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'`.
 - Commands run from the repository root unless a step says otherwise.
+
+## Progress Log
+
+`docs/superpowers/plans/2026-12-22-msp-rust-rewrite-progress.md` is a small markdown log that agents share across sessions.
+
+- Before any work: read the log's `Current state`, then the one plan step it names as next.
+- After every plan step, before you move to the next step: append one entry to `Completed steps` in the log and tick the step checkbox in this plan.
+- Commit the log entry and the checkbox with the step's own commit. If a step has no commit, commit the log entry with the next step's commit.
+- Log entry format: heading `### YYYY-MM-DD — Task N, Step M — done`, then **Changed**, **Files**, **Checks**, **Next**. Five lines maximum.
+- Update `Current state` to show the next unchecked step. Never edit or delete older entries.
+- If a step fails or is skipped, add the entry anyway and say so in **Checks**.
 
 ## Review Focus
 
@@ -71,7 +84,7 @@ apps/site/
   src/App.ssr.test.tsx, src/App.test.tsx, src/demo/demoMachine.test.ts, src/hero/heroField.test.ts
 packages/brand/package.json, tokens.css
 .github/workflows/ci.yml, release.yml, deploy-site.yml
-README.md, docs/superpowers/specs/..., docs/superpowers/plans/...
+README.md, docs/superpowers/specs/..., docs/superpowers/plans/... (including the progress log `docs/superpowers/plans/2026-12-22-msp-rust-rewrite-progress.md`)
 ```
 
 Each directory has one responsibility. Rust system code never lives in the desktop UI; site geometry and demo timing are pure modules outside React components.
@@ -816,6 +829,7 @@ git commit -m "prepare MSP native release candidate"
 
 ## Self-Review Notes
 
+- **Progress log:** Every task ends with a commit step, and every step adds one entry to `docs/superpowers/plans/2026-12-22-msp-rust-rewrite-progress.md`, so the next agent always sees what was done and what comes next.
 - **Spec coverage:** Every spec section maps to a task: gesture engine → 1, settings → 2, Windows input → 3–4, Tauri/tray/IPC/lifecycle → 5, settings window → 6, site content/prerender → 7, demo → 8, hero field/motion → 9, docs/removal → 10, CI/release/deploy → 11, manual Windows acceptance → 12.
 - **Type consistency:** `Replacement::SENTENCE_END`, `Decision`, `Settings`, `HookStatus` (running/degraded/failed), `AppStatus`, `ipc` method names, `THRESHOLD_BOUNDS`, `DOWNLOAD_URL`, `msp-status`, `emptyState`/`finishedState`, and `TypingDemoHandle` are used with the same names and shapes in every task that consumes them.
 - **Audit corrections applied:** synchronous ordered `SendInput` replaces the injector worker; the hook processor has a test seam with focused-EDIT integration coverage; hook start/shutdown creates the queue before ready and aborts cleanly on timeout; CSP allows `ipc:` and `http://ipc.localhost`; `DesktopShell` owns tray/window/status; the binary name is `msp`; desktop frontend builds before workspace Rust tests embed it; latency budgets and measurement are pinned.
