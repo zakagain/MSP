@@ -109,7 +109,7 @@ Each directory has one responsibility. Rust system code never lives in the deskt
   - `Decision::{PassThrough, Suppress, Replace(Replacement)}`.
   - `GestureEngine::new()`, `GestureEngine::on_key(&mut self, settings: Settings, event: KeyEvent) -> Decision`.
 
-- [ ] **Step 1: Write failing engine and settings tests**
+- [x] **Step 1: Write failing engine and settings tests**
 
 Create `tests/engine.rs` with a helper `ev(key, phase, ms)` returning an unmodified, injectable event in `WindowId(1)`, and `ON = Settings::default()`. Assert exactly these behaviors:
 

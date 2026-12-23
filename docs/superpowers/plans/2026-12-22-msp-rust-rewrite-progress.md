@@ -26,18 +26,17 @@ Entry template:
 
 ## Current state
 
-- **Last updated:** 2026-12-22
-- **Last completed:** Planning only. No plan step has started yet.
-- **Next step:** Task 1, Step 1 — Write failing engine and settings tests (`crates/msp-core/tests/engine.rs`).
+- **Last updated:** 2026-12-23
+- **Last completed:** Task 1, Step 1 — Write failing engine and settings tests (`crates/msp-core/tests/engine.rs`).
+- **Next step:** Task 1, Step 2 — Run tests to verify failure (`cargo test -p msp-core`).
 - **Blocked on:** nothing
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
 1. Open the plan file and go to `Task 1: Workspace and pure gesture engine`.
-2. Do Step 1: create `crates/msp-core/tests/engine.rs` with the listed tests.
-3. Do Step 2: run `cargo test -p msp-core` and confirm it fails for the expected reason.
-4. Add a log entry for each step you finish.
+2. Do Step 2: run `cargo test -p msp-core` and confirm it fails because the workspace and crate do not exist yet.
+3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
 
@@ -46,3 +45,9 @@ Entry template:
 - **Files:** `docs/superpowers/specs/2026-12-22-msp-rust-rewrite-design.md`, `docs/superpowers/plans/2026-12-22-msp-rust-rewrite.md`, `docs/superpowers/plans/2026-12-22-msp-rust-rewrite-progress.md`.
 - **Checks:** No build or test was possible. No product code exists yet.
 - **Next:** Task 1, Step 1.
+
+### 2026-12-23 — Task 1, Step 1 — done
+- **Changed:** Added the failing engine and settings tests that define the gesture state machine behavior.
+- **Files:** `crates/msp-core/tests/engine.rs`.
+- **Checks:** Not run. The `msp-core` crate does not exist yet; the tests cannot compile until Task 1, Step 3.
+- **Next:** Task 1, Step 2 — Run tests to verify failure.
