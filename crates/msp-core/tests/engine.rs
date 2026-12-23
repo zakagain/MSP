@@ -1,8 +1,8 @@
 use std::time::{Duration, Instant};
 
 use msp_core::{
-    Decision, GestureEngine, Key, KeyEvent, Modifiers, Phase, Replacement, Settings, SettingsError,
-    WindowId, DEFAULT_THRESHOLD_MS, MAX_THRESHOLD_MS, MIN_THRESHOLD_MS,
+    DEFAULT_THRESHOLD_MS, Decision, GestureEngine, Key, KeyEvent, MAX_THRESHOLD_MS,
+    MIN_THRESHOLD_MS, Modifiers, Phase, Replacement, Settings, SettingsError, WindowId,
 };
 
 fn ev(key: Key, phase: Phase, ms: u64) -> KeyEvent {
@@ -497,11 +497,7 @@ fn hot_path_budget() {
 
     let start = Instant::now();
     for i in 0..event_count {
-        let phase = if i % 2 == 0 {
-            Phase::Down
-        } else {
-            Phase::Up
-        };
+        let phase = if i % 2 == 0 { Phase::Down } else { Phase::Up };
         let decision = engine.on_key(on, ev(Key::Space, phase, ms));
         std::hint::black_box(decision);
         ms = ms.wrapping_add(10);

@@ -45,15 +45,15 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 1, Step 1 — Write failing engine and settings tests (`crates/msp-core/tests/engine.rs`).
-- **Next step:** Task 1, Step 2 — Run tests to verify failure (`cargo test -p msp-core`).
+- **Last completed:** Task 1, Step 5 — Commit (`add pure gesture engine and core settings`).
+- **Next step:** Task 2, Step 1 — Write failing store tests (`crates/msp-core/tests/store.rs`).
 - **Blocked on:** nothing
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
-1. Open the plan file and go to `Task 1: Workspace and pure gesture engine`.
-2. Do Step 2: run `cargo test -p msp-core` and confirm it fails because the workspace and crate do not exist yet.
+1. Open the plan file and go to `Task 2: Durable settings store`.
+2. Do Step 1: create `crates/msp-core/tests/store.rs` with the six store tests. Add `serde`, `serde_json`, and `tempfile` to `crates/msp-core/Cargo.toml` as needed (`serde` and `serde_json` were left out of Task 1 because Cargo warns about unused dependencies).
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
@@ -69,3 +69,27 @@ The reply has these parts, in this order:
 - **Files:** `crates/msp-core/tests/engine.rs`.
 - **Checks:** Not run. The `msp-core` crate does not exist yet; the tests cannot compile until Task 1, Step 3.
 - **Next:** Task 1, Step 2 — Run tests to verify failure.
+
+### 2026-12-23 — Task 1, Step 2 — done
+- **Changed:** Ran the test command before the workspace and crate existed.
+- **Files:** none.
+- **Checks:** `cargo test -p msp-core` failed with exit 101: no `Cargo.toml` found. Rust was missing in the VM, so stable 1.100.1 with rustfmt and clippy was installed first.
+- **Next:** Task 1, Step 3 — Implement workspace, settings, and engine.
+
+### 2026-12-23 — Task 1, Step 3 — done
+- **Changed:** Added the Rust workspace and the `msp-core` settings and gesture engine.
+- **Files:** `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.gitignore`, `crates/msp-core/Cargo.toml`, `crates/msp-core/src/lib.rs`, `crates/msp-core/src/settings.rs`, `crates/msp-core/src/engine.rs`.
+- **Checks:** Not run in this step. `serde` and `serde_json` are left out for now because Cargo warns about unused dependencies; Task 2 adds them with the store.
+- **Next:** Task 1, Step 4 — Run tests and lints.
+
+### 2026-12-23 — Task 1, Step 4 — done
+- **Changed:** Ran tests, the release benchmark, clippy, and rustfmt; all pass.
+- **Files:** `crates/msp-core/src/lib.rs`, `crates/msp-core/src/settings.rs`, `crates/msp-core/tests/engine.rs` (rustfmt only).
+- **Checks:** `cargo test -p msp-core` 12 passed, 1 ignored; `cargo test -p msp-core --release hot_path_budget -- --ignored --nocapture` ok; `cargo clippy -p msp-core --all-targets -- -D warnings` exit 0; `cargo fmt --check` exit 0.
+- **Next:** Task 1, Step 5 — Commit.
+
+### 2026-12-23 — Task 1, Step 5 — done
+- **Changed:** Committed the Task 1 workspace, settings, and engine with these log entries.
+- **Files:** `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.gitignore`, `crates/msp-core`.
+- **Checks:** Commit created; `git status` clean after the commit.
+- **Next:** Task 2, Step 1 — Write failing store tests.

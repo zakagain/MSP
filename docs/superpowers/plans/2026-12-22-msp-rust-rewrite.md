@@ -140,23 +140,23 @@ Add tests named and asserted as follows:
 - `settings_reject_out_of_range_values`: `Settings::new(true, 149)` and `(true, 501)` are `Err(ThresholdOutOfRange(_))`; 150, 300, 500 succeed; `Settings::default()` is enabled with threshold 300.
 - `hot_path_budget` (marked `#[ignore = "release-mode benchmark"]`): run 1,000,000 alternating synthetic taps through one engine with a synthetic clock and assert the average is `< 1 µs` per event; the ignored test is run with `--release` in Step 4 and Task 12.
 
-- [ ] **Step 2: Run tests to verify failure**
+- [x] **Step 2: Run tests to verify failure**
 
 Run: `cargo test -p msp-core`
 Expected: FAIL because the workspace/crate and engine do not exist yet.
 
-- [ ] **Step 3: Implement workspace, settings, and engine**
+- [x] **Step 3: Implement workspace, settings, and engine**
 
 Root `Cargo.toml`: workspace resolver `"3"`, members `["crates/msp-core"]`, workspace package edition `2024`, rust-version `"1.85"`, version `"0.2.0"`. `rust-toolchain.toml` selects `stable` with `rustfmt` and `clippy`. `.gitignore` covers `/target`, `node_modules`, `dist`, `dist-ssr`, `.DS_Store`, and `*.log`.
 
 `msp-core` has only `serde`, `serde_json`, `thiserror`; no Windows or async dependencies. Implement the engine with private fields: armed pair `Option<(Instant-like Duration, WindowId)>`, `space_down: bool`, and `swallow_repeats: bool`. Follow transitions 1–6 in spec §3.1 exactly; check physical-down/repeat handling before modifiers/target checks, and compute elapsed with `saturating_sub` against `settings.threshold()`.
 
-- [ ] **Step 4: Run tests and lints**
+- [x] **Step 4: Run tests and lints**
 
 Run: `cargo test -p msp-core && cargo test -p msp-core --release hot_path_budget -- --ignored --nocapture && cargo clippy -p msp-core --all-targets -- -D warnings`
 Expected: all engine/settings tests PASS; benchmark prints an average below 1 µs; clippy exits 0 with no warnings.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add Cargo.toml Cargo.lock rust-toolchain.toml .gitignore crates/msp-core
