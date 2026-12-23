@@ -191,7 +191,7 @@ Create `tests/store.rs` using `tempfile::tempdir()`. Cover these tests:
 - `out_of_range_file_falls_back_to_defaults`: write `{"enabled":false,"thresholdMs":999}`, load gives defaults.
 - `failed_write_leaves_memory_and_disk_unchanged`: create a regular file `blocker`, load `blocker/settings.json`, call `set_enabled(false)` → `Err(StoreError::Io(_))`, `get()` stays default, `blocker` is still a file.
 
-- [ ] **Step 2: Run tests to verify failure**
+- [x] **Step 2: Run tests to verify failure**
 
 Run: `cargo test -p msp-core --test store`
 Expected: FAIL because `SettingsStore` does not exist.

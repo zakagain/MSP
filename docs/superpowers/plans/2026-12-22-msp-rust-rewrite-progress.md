@@ -45,15 +45,15 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 2, Step 1 — Write failing store tests (`crates/msp-core/tests/store.rs`).
-- **Next step:** Task 2, Step 2 — Run tests to verify failure (`cargo test -p msp-core --test store`).
+- **Last completed:** Task 2, Step 2 — Run tests to verify failure (`cargo test -p msp-core --test store`).
+- **Next step:** Task 2, Step 3 — Implement store (`crates/msp-core/src/store.rs`, serde derives on `Settings`, export from `lib.rs`).
 - **Blocked on:** nothing
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
 1. Open the plan file and go to `Task 2: Durable settings store`.
-2. Do Step 2: run `cargo test -p msp-core --test store` and confirm it fails because `SettingsStore` and `StoreError` do not exist yet.
+2. Do Step 3: derive `Serialize, Deserialize` on `Settings` with `#[serde(rename_all = "camelCase")]`; create `crates/msp-core/src/store.rs` with `SettingsStore` (`load`, `path`, `get`, `set_enabled`, `set_threshold_ms`) and `StoreError` (`Invalid`, `Io`, `Format`); export both from `lib.rs`.
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
@@ -99,3 +99,9 @@ The reply has these parts, in this order:
 - **Files:** `crates/msp-core/tests/store.rs`, `crates/msp-core/Cargo.toml`, `Cargo.lock`.
 - **Checks:** `cargo test -p msp-core --test store` fails as expected: unresolved imports `msp_core::SettingsStore` and `msp_core::StoreError`.
 - **Next:** Task 2, Step 2 — Run tests to verify failure.
+
+### 2026-12-23 — Task 2, Step 2 — done
+- **Changed:** Ran the store tests and confirmed they fail before the store exists.
+- **Files:** none.
+- **Checks:** `cargo test -p msp-core --test store` exits 101 with unresolved imports `msp_core::SettingsStore` and `msp_core::StoreError`.
+- **Next:** Task 2, Step 3 — Implement store.
