@@ -47,13 +47,13 @@ The reply has these parts, in this order:
 - **Last updated:** 2026-12-23
 - **Last completed:** Task 2, Step 5 — Commit (`persist MSP settings atomically`, `2070629`). Task 2 is done.
 - **Next step:** Task 3, Step 1 — Write failing unit tests (`crates/msp-windows`, `translate.rs` and `inject.rs` tests).
-- **Blocked on:** nothing for writing the code; the Task 3 test runs and lints need Windows.
+- **Blocked on:** Windows machine. Task 3 is on hold at the user's request (2026-12-23) because its tests link Windows system libraries and cannot build or run in this Linux VM. Task 2 is done; nothing is in progress.
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
-1. Open the plan file and go to `Task 3: Windows translation and replacement input batch`.
-2. Do Step 1: add `crates/msp-windows` to the workspace `Cargo.toml`, create its `Cargo.toml` and `src/lib.rs`, and write `src/translate.rs` and `src/inject.rs` with the `#[cfg(test)]` modules from the plan. This crate uses `windows-sys` and is built on Windows only, so `cargo test -p msp-windows` cannot run in this Linux VM; note that in the log entry and keep Step 2's failure check for Windows.
+1. When the user says to start Task 3 on Windows, open the plan file and go to `Task 3: Windows translation and replacement input batch`.
+2. Do Step 1: add `crates/msp-windows` to the workspace `Cargo.toml`, create its `Cargo.toml` and `src/lib.rs`, and write `src/translate.rs` and `src/inject.rs` with the `#[cfg(test)]` modules from the plan. This crate uses `windows-sys` and is built on Windows only, so `cargo test -p msp-windows` cannot run in this Linux VM.
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
