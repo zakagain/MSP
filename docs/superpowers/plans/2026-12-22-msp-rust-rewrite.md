@@ -39,6 +39,7 @@
 - Log entry format: heading `### YYYY-MM-DD — Task N, Step M — done`, then **Changed**, **Files**, **Checks**, **Next**. Five lines maximum.
 - Update `Current state` to show the next unchecked step. Never edit or delete older entries.
 - If a step fails or is skipped, add the entry anyway and say so in **Checks**.
+- When the user asks for the next step, do not start work. Read `Current state` in the log, then reply with only the short summary defined in the log's `When the user asks for the next step` section.
 
 ## Review Focus
 

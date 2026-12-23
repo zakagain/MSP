@@ -24,6 +24,24 @@ Entry template:
 - **Next:** the next unchecked plan step.
 ```
 
+## When the user asks for the next step
+
+- Do NOT start the work.
+- Read `Current state`. Then write only the reply below. Do not edit files or run commands.
+- Keep the reply short. Use simple English and short sentences. Do not use jargon.
+
+The reply has these parts, in this order:
+
+1. **Overview** — What is done. The next step in 1–3 short sentences. What comes after it. Any blocker.
+2. **Effort** — Pick ONE word from the scale below. Give the word, one sentence that says why, and the level of the step that comes after the next step. Do not use a table.
+   - Instant: run a command or read a file, 1–5 minutes. No code changes.
+   - Balanced: one small, clear change. 10–20 minutes.
+   - High: several files or a bigger change. 30–60 minutes.
+   - Max: a whole task with tests and many moving parts. 1–3 hours.
+   - Ultra: very large or risky work, or work that needs Windows or manual checks. Half a day or more.
+3. **Time** — One short line with a range in minutes or hours for the next step. One line for the rest of the task. One line for the rest of the plan (rough).
+4. **Plan** — The steps that follow, one line each, no detail.
+
 ## Current state
 
 - **Last updated:** 2026-12-23
