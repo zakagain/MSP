@@ -205,7 +205,7 @@ Derive `Serialize, Deserialize` on `Settings` with `#[serde(rename_all = "camelC
 Run: `cargo test -p msp-core && cargo clippy -p msp-core --all-targets -- -D warnings`
 Expected: PASS, clippy clean.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add crates/msp-core

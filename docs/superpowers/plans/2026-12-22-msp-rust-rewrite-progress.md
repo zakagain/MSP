@@ -45,15 +45,15 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 2, Step 4 — Run tests and clippy (18 passed, clippy clean).
-- **Next step:** Task 2, Step 5 — Commit (`persist MSP settings atomically`).
-- **Blocked on:** nothing
+- **Last completed:** Task 2, Step 5 — Commit (`persist MSP settings atomically`, `2070629`). Task 2 is done.
+- **Next step:** Task 3, Step 1 — Write failing unit tests (`crates/msp-windows`, `translate.rs` and `inject.rs` tests).
+- **Blocked on:** nothing for writing the code; the Task 3 test runs and lints need Windows.
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
-1. Open the plan file and go to `Task 2: Durable settings store`.
-2. Do Step 5: the store code was already committed with the Step 3 log entry (`2070629`, message `persist MSP settings atomically`). Check `git status`; if `crates/msp-core` has no changes, the commit is already done, so only commit the log entry and checkbox for this step (include the Freebuff co-author footer).
+1. Open the plan file and go to `Task 3: Windows translation and replacement input batch`.
+2. Do Step 1: add `crates/msp-windows` to the workspace `Cargo.toml`, create its `Cargo.toml` and `src/lib.rs`, and write `src/translate.rs` and `src/inject.rs` with the `#[cfg(test)]` modules from the plan. This crate uses `windows-sys` and is built on Windows only, so `cargo test -p msp-windows` cannot run in this Linux VM; note that in the log entry and keep Step 2's failure check for Windows.
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
@@ -105,6 +105,12 @@ The reply has these parts, in this order:
 - **Files:** `crates/msp-core/src/store.rs`, `crates/msp-core/src/settings.rs`, `crates/msp-core/src/lib.rs`.
 - **Checks:** `cargo test -p msp-core` 18 passed (12 + 6 store), 1 ignored; `cargo clippy -p msp-core --all-targets -- -D warnings` exit 0; `cargo fmt --check` exit 0.
 - **Next:** Task 2, Step 4 — Run tests and clippy.
+
+### 2026-12-23 — Task 2, Step 5 — done
+- **Changed:** Confirmed Task 2 is committed; the store code and its log entries were already in `2070629` (`persist MSP settings atomically`), so only the checkbox and this log entry were added. Task 2 is done.
+- **Files:** none new; `crates/msp-core` was already committed.
+- **Checks:** `git status` clean; `2070629` and `bf512ab` are on `origin/rewrite/rust-native`.
+- **Next:** Task 3, Step 1 — Write failing unit tests.
 
 ### 2026-12-23 — Task 2, Step 2 — done
 - **Changed:** Ran the store tests and confirmed they fail before the store exists.
