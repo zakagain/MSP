@@ -1,10 +1,10 @@
-# zakagain Proprietary License
+# Zakariya Khalid Proprietary License
 
 Copyright © 2026 zakagain. All rights reserved.
 
 ## 1. Ownership
 
-This software, including its source code, documentation, designs, assets, and other materials contained within this repository, is the exclusive intellectual property of Zak ("the Copyright Holder"), unless otherwise stated.
+This software, including its source code, documentation, designs, assets, and other materials contained within this repository, is the exclusive intellectual property of Zakariya ("the Copyright Holder"), unless otherwise stated.
 
 No ownership or other intellectual property rights are transferred to any person or organisation by making this repository publicly available.
 
