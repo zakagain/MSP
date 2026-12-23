@@ -180,7 +180,7 @@ git commit -m "add pure gesture engine and core settings"
   - `SettingsStore::set_threshold_ms(&mut self, ms: u16) -> Result<Settings, StoreError>`.
   - `StoreError::{Invalid(#[from] SettingsError), Io(#[from] std::io::Error), Format(#[from] serde_json::Error)}`.
 
-- [ ] **Step 1: Write failing store tests**
+- [x] **Step 1: Write failing store tests**
 
 Create `tests/store.rs` using `tempfile::tempdir()`. Cover these tests:
 

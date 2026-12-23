@@ -45,15 +45,15 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 1, Step 5 — Commit (`add pure gesture engine and core settings`).
-- **Next step:** Task 2, Step 1 — Write failing store tests (`crates/msp-core/tests/store.rs`).
+- **Last completed:** Task 2, Step 1 — Write failing store tests (`crates/msp-core/tests/store.rs`).
+- **Next step:** Task 2, Step 2 — Run tests to verify failure (`cargo test -p msp-core --test store`).
 - **Blocked on:** nothing
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
 1. Open the plan file and go to `Task 2: Durable settings store`.
-2. Do Step 1: create `crates/msp-core/tests/store.rs` with the six store tests. Add `serde`, `serde_json`, and `tempfile` to `crates/msp-core/Cargo.toml` as needed (`serde` and `serde_json` were left out of Task 1 because Cargo warns about unused dependencies).
+2. Do Step 2: run `cargo test -p msp-core --test store` and confirm it fails because `SettingsStore` and `StoreError` do not exist yet.
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
@@ -93,3 +93,9 @@ The reply has these parts, in this order:
 - **Files:** `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`, `.gitignore`, `crates/msp-core`.
 - **Checks:** Commit created; `git status` clean after the commit.
 - **Next:** Task 2, Step 1 — Write failing store tests.
+
+### 2026-12-23 — Task 2, Step 1 — done
+- **Changed:** Added six failing store tests for settings persistence, and the `serde`, `serde_json`, and `tempfile` dependencies.
+- **Files:** `crates/msp-core/tests/store.rs`, `crates/msp-core/Cargo.toml`, `Cargo.lock`.
+- **Checks:** `cargo test -p msp-core --test store` fails as expected: unresolved imports `msp_core::SettingsStore` and `msp_core::StoreError`.
+- **Next:** Task 2, Step 2 — Run tests to verify failure.
