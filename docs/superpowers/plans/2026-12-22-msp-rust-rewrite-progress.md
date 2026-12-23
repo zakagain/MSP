@@ -45,15 +45,15 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 2, Step 3 — Implement store (`crates/msp-core/src/store.rs`).
-- **Next step:** Task 2, Step 4 — Run tests and clippy (`cargo test -p msp-core && cargo clippy -p msp-core --all-targets -- -D warnings`).
+- **Last completed:** Task 2, Step 4 — Run tests and clippy (18 passed, clippy clean).
+- **Next step:** Task 2, Step 5 — Commit (`persist MSP settings atomically`).
 - **Blocked on:** nothing
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
 1. Open the plan file and go to `Task 2: Durable settings store`.
-2. Do Step 4: run `cargo test -p msp-core && cargo clippy -p msp-core --all-targets -- -D warnings` and confirm the store tests pass and clippy is clean (both were already observed passing during Step 3; run them again for the log).
+2. Do Step 5: the store code was already committed with the Step 3 log entry (`2070629`, message `persist MSP settings atomically`). Check `git status`; if `crates/msp-core` has no changes, the commit is already done, so only commit the log entry and checkbox for this step (include the Freebuff co-author footer).
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
@@ -111,3 +111,9 @@ The reply has these parts, in this order:
 - **Files:** none.
 - **Checks:** `cargo test -p msp-core --test store` exits 101 with unresolved imports `msp_core::SettingsStore` and `msp_core::StoreError`.
 - **Next:** Task 2, Step 3 — Implement store.
+
+### 2026-12-23 — Task 2, Step 4 — done
+- **Changed:** Ran the core tests and clippy again after the store implementation; all pass.
+- **Files:** none.
+- **Checks:** `cargo test -p msp-core` exit 0: 18 passed (12 engine + 6 store), 1 ignored; `cargo clippy -p msp-core --all-targets -- -D warnings` exit 0, no warnings.
+- **Next:** Task 2, Step 5 — Commit.

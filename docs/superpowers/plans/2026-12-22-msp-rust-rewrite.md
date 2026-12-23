@@ -200,7 +200,7 @@ Expected: FAIL because `SettingsStore` does not exist.
 
 Derive `Serialize, Deserialize` on `Settings` with `#[serde(rename_all = "camelCase")]`; keep unknown fields accepted. `load` reads and parses, then validates through `Settings::new`, falling back to `Settings::default()` on any error. Saves: create parent directories, write pretty JSON plus newline to `<path>.tmp` with `sync_all`, replace `<path>` using `std::fs::rename` (verify replacement works on Windows in the test), then update `self.settings`. Remove the temp file best-effort on failure. `set_threshold_ms` validates before writing.
 
-- [ ] **Step 4: Run tests**
+- [x] **Step 4: Run tests**
 
 Run: `cargo test -p msp-core && cargo clippy -p msp-core --all-targets -- -D warnings`
 Expected: PASS, clippy clean.
