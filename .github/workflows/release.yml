@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - run: pnpm install --frozen-lockfile
+      - name: Verify tag matches app version
+        shell: bash
+        run: |
+          VERSION=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version")
+          if [ "${GITHUB_REF_NAME}" != "v${VERSION}" ]; then
+            echo "Tag ${GITHUB_REF_NAME} does not match v${VERSION}" >&2
+            exit 1
+          fi
+      - name: Build embedded frontend
+        run: pnpm --filter @msp/desktop build
+      - name: Test Rust workspace
+        run: cargo test --workspace
+      - name: Test web packages
+        run: pnpm -r test
+      - name: Typecheck web packages
+        run: pnpm -r typecheck
+      - uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          projectPath: apps/desktop
+          args: --bundles nsis
+          tagName: v__VERSION__
+          releaseName: MSP v__VERSION__
+          releaseDraft: true
+          prerelease: false
+      - name: Upload stable installer name
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION=$(node -p "require('./apps/desktop/src-tauri/tauri.conf.json').version")
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          installer=$(ls apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe | head -n 1)
+          mkdir -p dist
+          cp "$installer" dist/MSP-Setup.exe
+          gh release upload "v${VERSION}" dist/MSP-Setup.exe --clobber
