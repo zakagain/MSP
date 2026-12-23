@@ -45,15 +45,15 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 2, Step 2 — Run tests to verify failure (`cargo test -p msp-core --test store`).
-- **Next step:** Task 2, Step 3 — Implement store (`crates/msp-core/src/store.rs`, serde derives on `Settings`, export from `lib.rs`).
+- **Last completed:** Task 2, Step 3 — Implement store (`crates/msp-core/src/store.rs`).
+- **Next step:** Task 2, Step 4 — Run tests and clippy (`cargo test -p msp-core && cargo clippy -p msp-core --all-targets -- -D warnings`).
 - **Blocked on:** nothing
 - **Branch:** `rewrite/rust-native`
 
 ## Next step in detail
 
 1. Open the plan file and go to `Task 2: Durable settings store`.
-2. Do Step 3: derive `Serialize, Deserialize` on `Settings` with `#[serde(rename_all = "camelCase")]`; create `crates/msp-core/src/store.rs` with `SettingsStore` (`load`, `path`, `get`, `set_enabled`, `set_threshold_ms`) and `StoreError` (`Invalid`, `Io`, `Format`); export both from `lib.rs`.
+2. Do Step 4: run `cargo test -p msp-core && cargo clippy -p msp-core --all-targets -- -D warnings` and confirm the store tests pass and clippy is clean (both were already observed passing during Step 3; run them again for the log).
 3. Add a log entry for each step you finish and tick its checkbox in the plan.
 
 ## Completed steps
@@ -99,6 +99,12 @@ The reply has these parts, in this order:
 - **Files:** `crates/msp-core/tests/store.rs`, `crates/msp-core/Cargo.toml`, `Cargo.lock`.
 - **Checks:** `cargo test -p msp-core --test store` fails as expected: unresolved imports `msp_core::SettingsStore` and `msp_core::StoreError`.
 - **Next:** Task 2, Step 2 — Run tests to verify failure.
+
+### 2026-12-23 — Task 2, Step 3 — done
+- **Changed:** Added the durable settings store with atomic temp-file save, validation before write, and defaults fallback on load; `Settings` now has camelCase serde derives.
+- **Files:** `crates/msp-core/src/store.rs`, `crates/msp-core/src/settings.rs`, `crates/msp-core/src/lib.rs`.
+- **Checks:** `cargo test -p msp-core` 18 passed (12 + 6 store), 1 ignored; `cargo clippy -p msp-core --all-targets -- -D warnings` exit 0; `cargo fmt --check` exit 0.
+- **Next:** Task 2, Step 4 — Run tests and clippy.
 
 ### 2026-12-23 — Task 2, Step 2 — done
 - **Changed:** Ran the store tests and confirmed they fail before the store exists.

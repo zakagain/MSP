@@ -196,7 +196,7 @@ Create `tests/store.rs` using `tempfile::tempdir()`. Cover these tests:
 Run: `cargo test -p msp-core --test store`
 Expected: FAIL because `SettingsStore` does not exist.
 
-- [ ] **Step 3: Implement store**
+- [x] **Step 3: Implement store**
 
 Derive `Serialize, Deserialize` on `Settings` with `#[serde(rename_all = "camelCase")]`; keep unknown fields accepted. `load` reads and parses, then validates through `Settings::new`, falling back to `Settings::default()` on any error. Saves: create parent directories, write pretty JSON plus newline to `<path>.tmp` with `sync_all`, replace `<path>` using `std::fs::rename` (verify replacement works on Windows in the test), then update `self.settings`. Remove the temp file best-effort on failure. `set_threshold_ms` validates before writing.
 

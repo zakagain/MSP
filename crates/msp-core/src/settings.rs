@@ -1,5 +1,7 @@
 use std::time::Duration;
 
+use serde::{Deserialize, Serialize};
+
 /// Smallest allowed double-tap threshold, in milliseconds.
 pub const MIN_THRESHOLD_MS: u16 = 150;
 /// Largest allowed double-tap threshold, in milliseconds.
@@ -8,7 +10,8 @@ pub const MAX_THRESHOLD_MS: u16 = 500;
 pub const DEFAULT_THRESHOLD_MS: u16 = 300;
 
 /// User settings for MSP.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Settings {
     pub enabled: bool,
     pub threshold_ms: u16,
