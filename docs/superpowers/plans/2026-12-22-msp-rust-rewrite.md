@@ -728,7 +728,7 @@ git commit -m "document native MSP and remove legacy AutoHotkey app"
 - Consumes: all workspace scripts from Tasks 1–10.
 - Produces: automated checks, Pages deployment, and draft GitHub releases with stable `MSP-Setup.exe` asset.
 
-- [ ] **Step 1: Write `ci.yml`**
+- [x] **Step 1: Write `ci.yml`**
 
 Triggers: `push` to `main`, `pull_request`, `workflow_dispatch`. Jobs:
 
@@ -736,11 +736,11 @@ Triggers: `push` to `main`, `pull_request`, `workflow_dispatch`. Jobs:
 2. `core` (`ubuntu-latest`): checkout, Rust stable via `dtolnay/rust-toolchain@stable` with clippy/rustfmt, `swatinem/rust-cache@v2`, `cargo test -p msp-core`, `cargo clippy -p msp-core --all-targets -- -D warnings`.
 3. `windows` (`windows-latest`): checkout, pnpm 10, Node 24 with pnpm cache, Rust stable, rust cache, `pnpm install --frozen-lockfile`, `pnpm --filter @msp/desktop build` (the embedded frontend must exist before `msp-app` compiles), `cargo test --workspace`, `cargo clippy --workspace --all-targets -- -D warnings`, `pnpm -r typecheck`, `pnpm -r test`, `pnpm --filter @msp/desktop tauri build --debug --no-bundle`.
 
-- [ ] **Step 2: Write `deploy-site.yml`**
+- [x] **Step 2: Write `deploy-site.yml`**
 
 Triggers: `push` to `main`, `workflow_dispatch`. Permissions: `contents: read`, `pages: write`, `id-token: write`. Concurrency group `pages`, `cancel-in-progress: false`. One deploy job on `ubuntu-latest` with environment `github-pages`: checkout, pnpm 10, Node 24 + pnpm cache, install frozen, `pnpm --filter @msp/site build`, `actions/configure-pages@v5`, `actions/upload-pages-artifact@v4` with path `apps/site/dist`, `actions/deploy-pages@v4` with id `deployment`; job URL from `steps.deployment.outputs.page_url`.
 
-- [ ] **Step 3: Write `release.yml`**
+- [x] **Step 3: Write `release.yml`**
 
 Trigger: tags `v*`. Permissions: `contents: write`. One Windows job:
 
@@ -751,12 +751,12 @@ Trigger: tags `v*`. Permissions: `contents: write`. One Windows job:
 - Read `VERSION` from `apps/desktop/src-tauri/tauri.conf.json` (write it to `$GITHUB_ENV`), locate `apps/desktop/src-tauri/target/release/bundle/nsis/*-setup.exe`, copy it to `dist/MSP-Setup.exe`, and upload with `gh release upload "v${VERSION}" dist/MSP-Setup.exe --clobber` (`GH_TOKEN` set). Keep the versioned setup attached by `tauri-action` too.
 - No signing secrets; do not set certificate inputs.
 
-- [ ] **Step 4: Validate YAML and mirror local checks**
+- [x] **Step 4: Validate YAML and mirror local checks**
 
 Run: `pnpm dlx js-yaml .github/workflows/ci.yml > /dev/null && pnpm dlx js-yaml .github/workflows/deploy-site.yml > /dev/null && pnpm dlx js-yaml .github/workflows/release.yml > /dev/null`
 Expected: exit 0 (all three parse as YAML). Then run each local check listed for the `windows` CI job that applies to the current OS. Expected: local checks PASS. GitHub-hosted execution cannot be verified locally; note that first push/manual `workflow_dispatch` run is pending.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add .github/workflows

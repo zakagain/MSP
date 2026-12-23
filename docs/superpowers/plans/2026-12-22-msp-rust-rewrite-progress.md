@@ -45,10 +45,10 @@ The reply has these parts, in this order:
 ## Current state
 
 - **Last updated:** 2026-12-23
-- **Last completed:** Task 2, Step 5 — Commit (`persist MSP settings atomically`, `2070629`). Task 2 is done.
+- **Last completed:** Task 11, Step 5 — Commit (`add CI, Pages deployment, and draft release workflows`). Task 11 is done.
 - **Next step:** Task 3, Step 1 — Write failing unit tests (`crates/msp-windows`, `translate.rs` and `inject.rs` tests).
-- **Blocked on:** Windows machine. Task 3 is on hold at the user's request (2026-12-23) because its tests link Windows system libraries and cannot build or run in this Linux VM. Task 2 is done; nothing is in progress.
-- **Branch:** `rewrite/rust-native`
+- **Blocked on:** Windows machine. Task 3 is on hold at the user's request (2026-12-23) because its tests link Windows system libraries and cannot build or run in this Linux VM. Task 11 was done ahead of Tasks 3–10 on the user's request: the user keeps the existing static site at the repo root for now, so `ci.yml` has only the `core` job and `deploy-site.yml` stages the root files instead of `apps/site/dist`.
+- **Branch:** `freebuff/db07caea391e6ac1a26d0ea7` (based on `rewrite/rust-native`; PR target is `rewrite/rust-native`)
 
 ## Next step in detail
 
@@ -123,3 +123,33 @@ The reply has these parts, in this order:
 - **Files:** none.
 - **Checks:** `cargo test -p msp-core` exit 0: 18 passed (12 engine + 6 store), 1 ignored; `cargo clippy -p msp-core --all-targets -- -D warnings` exit 0, no warnings.
 - **Next:** Task 2, Step 5 — Commit.
+
+### 2026-12-23 — Task 11, Step 1 — done
+- **Changed:** Added `ci.yml` with the `core` job only; the planned `web` and `windows` jobs are left out for now because the pnpm workspace and `apps/` does not exist yet.
+- **Files:** `.github/workflows/ci.yml`.
+- **Checks:** YAML parses with `pnpm dlx js-yaml` (exit 0). Not run on GitHub yet.
+- **Next:** Task 11, Step 2 — Write `deploy-site.yml`.
+
+### 2026-12-23 — Task 11, Step 2 — done
+- **Changed:** Added `deploy-site.yml` to deploy the existing static site at the repo root; it stages `index.html`, `favicon.svg`, and `CNAME` into `_site` instead of the planned `apps/site/dist`, which does not exist.
+- **Files:** `.github/workflows/deploy-site.yml`.
+- **Checks:** YAML parses with `pnpm dlx js-yaml` (exit 0). Not run on GitHub; the Pages source must be set to GitHub Actions.
+- **Next:** Task 11, Step 3 — Write `release.yml`.
+
+### 2026-12-23 — Task 11, Step 3 — done
+- **Changed:** Added `release.yml` with the tag/version check, frontend build, tests, `tauri-action` draft release, and stable `MSP-Setup.exe` asset copy, per plan.
+- **Files:** `.github/workflows/release.yml`.
+- **Checks:** YAML parses with `pnpm dlx js-yaml` (exit 0). It runs only on `v*` tags and cannot run until `apps/desktop` exists.
+- **Next:** Task 11, Step 4 — Validate YAML and mirror local checks.
+
+### 2026-12-23 — Task 11, Step 4 — done
+- **Changed:** Validated all three workflow files and ran the local `core` job checks on this Linux VM.
+- **Files:** none.
+- **Checks:** `pnpm dlx js-yaml` exit 0 for all three; `cargo test -p msp-core` passed; `cargo clippy -p msp-core --all-targets -- -D warnings` exit 0. GitHub-hosted runs are still pending.
+- **Next:** Task 11, Step 5 — Commit.
+
+### 2026-12-23 — Task 11, Step 5 — done
+- **Changed:** Committed the three workflows with the Task 11 log entries and checkboxes; the commit is pushed to `freebuff/db07caea391e6ac1a26d0ea7`. Task 11 is done.
+- **Files:** `.github/workflows/ci.yml`, `.github/workflows/deploy-site.yml`, `.github/workflows/release.yml`, plan, progress log.
+- **Checks:** Commit created; push to `freebuff/db07caea391e6ac1a26d0ea7` done; `git status` clean.
+- **Next:** Task 3, Step 1 — Write failing unit tests, on hold until a Windows machine is available.
